@@ -1,0 +1,38 @@
+filters:
+  and:
+    - type == "task"
+properties:
+  note.title:
+    displayName: Titel
+  note.due:
+    displayName: Fällig
+  note.list:
+    displayName: Liste
+views:
+  - type: table
+    name: Offen nach Liste
+    filters:
+      and:
+        - status != "done"
+    groupBy:
+      property: note.list
+      direction: ASC
+    order:
+      - note.title
+      - note.due
+      - note.priority
+      - note.status
+  - type: kanban
+    name: Board nach Status
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - open
+      - in-progress
+      - waiting
+      - done
+    order:
+      - note.title
+      - note.due
+      - note.list
